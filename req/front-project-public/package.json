@@ -1,0 +1,87 @@
+{
+  "name": "chamc-web-platform",
+  "version": "1.0.0",
+  "description": "chamcWebPlatform 2.0 By Vue with Element UI & axios & iconfont & permission control & lint",
+  "author": "chamcWebPlatform developers",
+  "license": "CHAMC",
+  "scripts": {
+    "dev": "vue-cli-service serve  --open",
+    "build:prod": "vue-cli-service build",
+    "build:stage": "vue-cli-service build --mode staging",
+    "preview": "node build/index.js --preview",
+    "lint": "eslint --fix --ext .js,.vue src",
+    "test:unit": "jest --clearCache && vue-cli-service test:unit",
+    "test:ci": "npm run lint && npm run test:unit",
+    "svgo": "svgo -f src/icons/svg --config=src/icons/svgo.yml",
+    "prepare": "husky install",
+    "lint-staged": "lint-staged"
+  },
+  "dependencies": {
+    "chamc-web-modules": "^1.8.0",
+    "axios": "^1.4.0",
+    "default-passive-events": "^2.0.0",
+    "echarts": "^5.2.2",
+    "element-ui": "2.13.0",
+    "js-md5": "^0.7.3",
+    "lodash": "^4.17.19",
+    "normalize.css": "7.0.0",
+    "nprogress": "0.2.0",
+    "path-to-regexp": "2.4.0",
+    "qs": "^6.9.4",
+    "querystring": "^0.2.0",
+    "sortablejs": "^1.14.0",
+    "vue": "2.6.14",
+    "vue-router": "3.0.6",
+    "vuedraggable": "^2.24.3",
+    "vuex": "3.1.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.19.1",
+    "@babel/register": "7.0.0",
+    "@vue/cli-plugin-babel": "~5.0.3",
+    "@vue/cli-plugin-eslint": "~5.0.3",
+    "@vue/cli-service": "~5.0.3",
+    "@vue/test-utils": "1.0.0-beta.29",
+    "autoprefixer": "^9.5.1",
+    "babel-core": "7.0.0-bridge.0",
+    "babel-jest": "23.6.0",
+    "babel-polyfill": "^6.26.0",
+    "chalk": "2.4.2",
+    "connect": "3.6.6",
+    "core-js": "^3.8.3",
+    "eslint": "^8.26.0",
+    "eslint-plugin-vue": "^9.7.0",
+    "eslint-webpack-plugin": "^3.2.0",
+    "html-webpack-plugin": "5.3.0",
+    "husky": "^8.0.1",
+    "lint-staged": "^13.0.3",
+    "mockjs": "1.0.1-beta3",
+    "node-polyfill-webpack-plugin": "^2.0.1",
+    "runjs": "^4.3.2",
+    "sass": "^1.55.0",
+    "sass-loader": "^13.1.0",
+    "script-loader": "0.7.2",
+    "serve-static": "^1.13.2",
+    "svg-sprite-loader": "4.1.3",
+    "svgo": "1.2.2",
+    "url-loader": "^4.1.1",
+    "vue-eslint-parser": "^9.1.0",
+    "vue-template-compiler": "2.6.14"
+  },
+  "engines": {
+    "node": ">=8.9",
+    "npm": ">= 3.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "lint-staged": {
+    "*.{vue,js,jsx,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}

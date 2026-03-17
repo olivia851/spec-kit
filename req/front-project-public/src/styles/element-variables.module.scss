@@ -1,0 +1,15 @@
+$--color-primary: #1890ff;
+
+$--font-size-base: 14px !default;
+
+/* icon font path, required */
+$--font-path: '~element-ui/lib/theme-chalk/fonts';//
+
+// 去掉此行代码，这里的样式会被打包到app.css中，此优先级比chunk.css（组件库中的样式）优先级高
+// @import "~element-ui/packages/theme-chalk/src/index";
+@import '~element-ui/lib/theme-chalk/index.css';
+
+:export {
+    font: $--font-size-base;
+    theme: $--color-primary;
+  }

@@ -1,0 +1,315 @@
+.el-dialog__header {
+  padding: 15px 20px !important;
+}
+.el-dialog__body {
+  padding: 5px 20px !important;
+}
+.el-table {
+  color: #303133 !important;
+}
+.el-table .common-table-cell {
+  padding: 3px;
+  line-height: 25px;
+  font-size: 14px;
+}
+.el-table .common-header-cell {
+  background: #EDF1F5;
+  color: #303133;
+  padding: 3px;
+  line-height: 25px;
+  font-size: 14px;
+}
+
+.el-table .table-cell {
+  text-align: center;
+  padding: 3px;
+  line-height: 25px;
+  font-size: 14px;
+}
+.el-table .is-left {
+  text-align: left;
+}
+.el-table .header-cell {
+  background: #EDF1F5;
+  color: #303133;
+  text-align: center;
+  padding: 3px;
+  line-height: 25px;
+  font-size: 14px;
+}
+.el-table .table-cell .el-button--text {
+  padding: 0;
+}
+
+.el-table--border td,.el-table--border th{
+  border-right: 1px solid #DCDFE6;
+  border-bottom: 1px solid #DCDFE6;
+}
+.el-input__suffix-inner {
+  display: inline-block;
+}
+.el-pagination__sizes .el-select .el-input .el-select__caret,
+.el-pagination__sizes .el-select .el-input .el-select__caret.is-reverse {
+  position: relative;
+  top: -2px;
+}
+.el-pagination {
+  padding: 15px !important;
+  text-align: center;
+  background-color: #FFFFFF;
+}
+.el-pagination.is-background .btn-next,
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .el-pager li {
+  background-color: #FFFFFF;
+}
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  background-color: #1891FF;
+  color: #FFF;
+}
+.el-pagination.is-background .el-pager li:not(.disabled).active {
+  border-radius: 4px;
+}
+
+/* 小分页select大小调整 */
+.el-pagination__sizes .el-select--mini .el-input__inner {
+  height: 22px;
+  border-radius: 0 !important;
+}
+.el-input,
+.el-input .el-input__inner,
+.el-select .el-input__inner,
+.el-textarea__inner,
+.el-date-editor.el-input__inner,
+.el-input__inner {
+  border-radius: 0;
+}
+.el-form-item__content,
+.el-form-item__label,
+.el-tabs__item,
+.el-tree-node__content>label.el-checkbox,
+.el-tree-node__content {
+  font-size: 14px;
+}
+.el-form {
+  text-align: left;
+}
+.el-button + .el-button {
+  margin-left: 5px !important;
+}
+.el-loading-spinner{
+  font-size: 32px;
+}
+.el-loading-spinner  i {
+  color: #fff!important;
+}
+.el-loading-spinner .el-loading-text {
+  font-size: 14px!important;
+  color: #fff!important;
+}
+.el-button--mini, .el-button--small,.el-form-item__label {
+  font-size: 14px!important;
+}
+:not(.cell) >.el-button--small {
+  padding: 8px 15px!important;
+}
+.picker-class{
+  width: 100%!important;
+}
+.nest-menu .el-menu-item span {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.el-tooltip.focusing {
+  outline: none;
+}
+.el-table::before {
+  height: 0 !important;
+}
+.el-table--border::after {
+  width: 0 !important;
+}
+.el-button {
+  /* color: #303133; */
+}
+/* add by caoying 2020-11-06 调整详情页 form表单各元素之间的间距 */
+.el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
+  margin-bottom: 10px !important;
+}
+.el-form-item__error {
+  top: 26% !important;
+  width: fit-content;
+  max-width: 110px;
+  text-align: right;
+  left: calc(100% - 120px) !important;
+}
+
+/* 输入框禁用后的字体颜色设置 */
+.el-input.is-disabled .el-input__inner,.el-form-item__label {
+  color: #303133 !important;
+}
+.el-textarea.is-disabled .el-textarea__inner {
+  color: #303133 !important;
+}
+/* input 输入框 placeholder颜色的设置 */
+.el-input__inner::-webkit-input-placeholder {
+  color: #909399 !important;
+}
+.el-input__inner:-moz-placeholder {
+  color: #909399 !important;
+}
+.el-input__inner::-moz-placeholder {
+  color: #909399 !important;
+}
+.el-input__inner::-ms-input-placeholder {
+  color: #909399 !important;
+}
+/* textarea 输入框 placeholder颜色的设置 */
+.el-textarea__inner::-webkit-input-placeholder {
+  color: #909399 !important;
+}
+.el-textarea__inner:-moz-placeholder {
+  color: #909399 !important;
+}
+.el-textarea__inner::-moz-placeholder {
+  color: #909399 !important;
+}
+.el-textarea__inner::-ms-input-placeholder {
+  color: #909399 !important;
+}
+
+/* radio和checkbox文字颜色和边框的设置 */
+.el-checkbox__input.is-disabled+span.el-checkbox__label {
+  color: #909399 !important;
+}
+.el-radio__input.is-disabled+span.el-radio__label {
+  color: #909399 !important;
+}
+.el-checkbox__inner,.el-radio__inner {
+  border: 1px solid #909399 !important;
+}
+
+
+
+/* 以下是表单状态的按钮 */
+/* 草稿 */
+.form-status_draft {
+  color: #606266;
+}
+/* 审批中 */
+.form-status_approving {
+  color: #0B87DA;
+}
+/* 已退回 */
+.form-status_reject {
+  color: #FA403C;
+}
+/* 已完成 */
+.form-status_success {
+  color: #4F9B00;
+}
+
+/* 待处理/ 停用*/
+.form-status_pending {
+  color: #EB9500;
+}
+
+.form-status_other {
+  color: #B620E0;
+}
+
+/* 按钮调整 */
+button {
+  border-radius: 0 !important;
+}
+button.el-button.is-round{
+  border-radius: 23px !important;
+}
+.icon-button {
+  margin-left: 15px !important;
+}
+
+.icon-button + .icon-button {
+  margin-left: 15px !important;
+}
+
+/* 文字按钮 */
+/* 会影响其他功能的操作，和主按钮做一下颜色调配，省的蓝色太多比较单一 */
+.text-button-success {
+  color: #41C301 !important;
+}
+.text-button-success:hover {
+  color: #47D600 !important;
+}
+.text-button-success:focus {
+  color: #3DBA00 !important;
+}
+.text-button-success:disabled {
+  color: #B3E09E !important;
+}
+
+/* 停用 */
+.text-button-stop {
+  color: #EB9500 !important;
+}
+.text-button-stop:hover {
+  color: #FFA304 !important;
+}
+.text-button-stop:focus {
+  color: #DB8B00 !important;
+}
+.text-button-stop:disabled {
+  color: #EDCC94 !important;
+}
+
+/* 删除 */
+.text-button-danger {
+  color: #FA403C !important;
+}
+.text-button-danger:hover {
+  color: #FF5551 !important;
+}
+.text-button-danger:focus {
+  color: #F13632 !important;
+}
+.text-button-danger:disabled {
+  color: #FFB0AE !important;
+}
+
+/* 其他操作按钮 */
+.text-button-other {
+  color: #606266 !important;
+}
+.text-button-other:hover {
+  color: #303133 !important;
+}
+.text-button-other:focus {
+  color: #606266 !important;
+}
+.text-button-other:disabled {
+  color: #D5D5D5 !important;
+}
+
+/* 主按钮颜色 */
+.text-button-primary {
+  color: #1891FF !important;
+}
+.text-button-primary:hover {
+  color: #41A9FF !important;
+}
+.text-button-primary:focus {
+  color: #0A6DD9 !important;
+}
+.text-button-primary:disabled {
+  color: #A6D5FF !important;
+}
+
+/* 暗底列表按钮样式 */
+.text-button-white {
+  color: #FFFFFF !important;
+}
+.text-button-white:hover {
+  color: #606266 !important;
+}
