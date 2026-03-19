@@ -50,12 +50,13 @@
 
 ### 3.1 指标管理功能
 #### 3.1.1 指标定义管理
-- **功能描述**: 管理系统中所有31个指标的定义信息
+- **功能描述**: 管理系统中所有评价指标的定义信息（指标可动态配置，无数量限制）
 - **输入**: 指标名称、计算公式、单位、性质（正/负向）、数据来源、提取方式
 - **输出**: 指标定义列表、详情查看
 - **业务规则**:
   - 指标性质分为正向（越大越好）和负向（越小越好）
   - 数据来源分为系统提取和人工统计
+  - 指标支持动态增删改，无需代码修改
 
 #### 3.1.2 指标数据录入
 - **功能描述**: 支持人工录入和自动化采集指标数据
@@ -118,16 +119,32 @@
 - create_time: 创建时间
 - update_time: 更新时间
 
-#### 4.1.2 指标定义 (Indicator)
+#### 4.1.2 维度配置 (DimensionConfig)
+- dimension_id: 主键
+- dimension_code: 维度编码（唯一，如SAFETY, STABILITY）
+- dimension_name: 维度名称（如安全、稳定）
+- description: 维度描述
+- weight: 维度权重（0-1之间）
+- sort_order: 排序顺序
+- status: 状态（ACTIVE/INACTIVE）
+
+#### 4.1.3 指标定义 (Indicator)
 - indicator_id: 主键
+- indicator_code: 指标编码（唯一）
 - indicator_name: 指标名称
-- category: 维度（安全/稳定/实用/好用/智能）
+- dimension_code: 维度编码（关联dimension_config表）
 - subcategory: 子类别
 - formula: 计算公式
 - unit: 单位
-- nature: 性质（正向/负向）
+- nature: 性质（POSITIVE正向/NEGATIVE负向）
+- weight: 指标权重（0-1之间）
 - data_source: 数据来源
-- extract_method: 提取方式（自动/人工）
+- extract_method: 提取方式（AUTO自动/MANUAL人工）
+- min_value: 极小值（归一化用）
+- max_value: 极大值（归一化用）
+- status: 状态（ACTIVE/INACTIVE）
+
+**设计说明**: 维度通过dimension_config表动态配置，indicators表通过dimension_code外键关联，实现维度动态扩展，无需修改代码。
 
 #### 4.1.3 指标数据 (IndicatorData)
 - data_id: 主键
@@ -270,7 +287,7 @@
 ## 9. 验收标准
 
 ### 9.1 功能验收
-- 所有31个指标正确定义和计算
+- 指标管理功能完整（支持动态增删改，无硬编码限制）
 - 雷达图正确展示五个维度得分
 - 对比分析功能正常工作
 - 数据录入和自动化采集正常

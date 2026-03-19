@@ -1,0 +1,68 @@
+# 本地开发配置 - 使用 H2 内存数据库
+spring:
+  application:
+    name: evaluation-system
+  
+  # H2 内存数据库配置
+  datasource:
+    url: jdbc:h2:mem:evaluation_system;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  # H2 控制台配置（用于查看数据）
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+        # 批量操作优化
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+  
+  # Redis 配置（本地）
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+  
+  # 缓存配置
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /evaluation
+
+# 日志配置
+logging:
+  level:
+    citic.famc.evaluation: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# JWT配置
+app:
+  jwt:
+    # 警告：生产环境应使用环境变量或密钥管理服务
+    secret: ${JWT_SECRET:mySecretKeyForEvaluationSystem2024SpringBootApplication}
+    expiration: ${JWT_EXPIRATION:7200000}
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}

@@ -1,0 +1,133 @@
+# 评价系统配置
+spring:
+  application:
+    name: evaluation-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/evaluation_system?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+# 评价系统业务配置
+evaluation:
+  system:
+    # 默认租户ID
+    default-tenant-id: 1
+    # 评分范围
+    score-range:
+      min: 0
+      max: 100
+    # 维度配置
+    dimensions:
+      - code: SAFETY
+        name: 安全维度
+        weight: 1.0
+      - code: STABILITY
+        name: 稳定维度
+        weight: 1.0
+      - code: PRACTICALITY
+        name: 实用维度
+        weight: 1.0
+      - code: USABILITY
+        name: 好用维度
+        weight: 1.0
+      - code: INTELLIGENCE
+        name: 智能维度
+        weight: 1.0
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,loggers
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 100ms,200ms,500ms,1s,2s
+
+# 日志MDC配置
+logging:
+  pattern:
+    level: "%5p [${spring.application.name:-},%X{traceId:-},%X{requestId:-}]"
+  filter:
+    mdc:
+      enabled: true
+
+# 日志配置
+logging:
+  level:
+    citic.famc.evaluation: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+    org.springframework.boot.actuate: INFO
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%X{traceId:-}] [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%X{traceId:-}] [%thread] %-5level %logger{36} - %msg%n"
+
+# JWT配置
+app:
+  jwt:
+    # JWT密钥（生产环境应使用更复杂的密钥，并从环境变量读取）
+    secret: ${JWT_SECRET:mySecretKeyForEvaluationSystem2024SpringBootApplication}
+    # Token过期时间（2小时，单位：毫秒）
+    expiration: ${JWT_EXPIRATION:7200000}
+    # Refresh Token过期时间（7天，单位：毫秒）
+    refresh-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
+
+# 缓存配置
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+  cache:
+    cache-names:
+      - dimensions
+      - systems
+      - indicators
+      - calculation-results
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=5m
+
+# 安全配置
+security:
+  # 登录失败最大尝试次数
+  login:
+    max-failed-attempts: 5
+    lock-time-minutes: 30
+  # 密码强度要求
+  password:
+    min-length: 6
+    require-uppercase: false
+    require-lowercase: true
+    require-digit: true
+    require-special-char: false

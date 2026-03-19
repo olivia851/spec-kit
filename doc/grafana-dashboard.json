@@ -1,0 +1,238 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "系统评价指标体系监控",
+    "tags": ["evaluation-system", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "API请求量 (RPS)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(http_server_requests_seconds_count[5m])",
+            "legendFormat": "{{method}} {{uri}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Requests/sec",
+            "min": 0
+          }
+        ],
+        "xAxis": {
+          "mode": "time"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "API响应时间 (P95, P99)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m]))",
+            "legendFormat": "P95"
+          },
+          {
+            "expr": "histogram_quantile(0.99, rate(http_server_requests_seconds_bucket[5m]))",
+            "legendFormat": "P99"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Seconds",
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "系统计算次数",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "sum(rate(calculation_requests_total[5m]))",
+            "legendFormat": "计算次数/秒"
+          }
+        ],
+        "valueName": "current",
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "计算平均耗时",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "rate(calculation_duration_seconds_sum[5m]) / rate(calculation_duration_seconds_count[5m])",
+            "legendFormat": "平均耗时"
+          }
+        ],
+        "valueName": "current",
+        "format": "ms",
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 6,
+          "y": 8
+        }
+      },
+      {
+        "id": 5,
+        "title": "重算成功率",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "sum(rate(calculation_recalculate_total{status=\"success\"}[5m])) / sum(rate(calculation_recalculate_total[5m])) * 100",
+            "legendFormat": "成功率"
+          }
+        ],
+        "valueName": "current",
+        "format": "percent",
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 12,
+          "y": 8
+        }
+      },
+      {
+        "id": 6,
+        "title": "失败计算数",
+        "type": "singlestat",
+        "targets": [
+          {
+            "expr": "sum(rate(calculation_failures_total[5m]))",
+            "legendFormat": "失败数/秒"
+          }
+        ],
+        "valueName": "current",
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 18,
+          "y": 8
+        }
+      },
+      {
+        "id": 7,
+        "title": "系统综合得分分布",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "system_score_total",
+            "legendFormat": "{{system}} - {{period}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "得分",
+            "min": 0,
+            "max": 100
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 12
+        }
+      },
+      {
+        "id": 8,
+        "title": "各维度得分对比",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "system_score_dimension",
+            "legendFormat": "{{system}} - {{dimension}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "维度得分",
+            "min": 0,
+            "max": 100
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 20
+        }
+      },
+      {
+        "id": 9,
+        "title": "Excel导入统计",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(data_import_rows_total[5m])",
+            "legendFormat": "导入行数/秒"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Rows/sec",
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 28
+        }
+      },
+      {
+        "id": 10,
+        "title": "JVM内存使用",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "jvm_memory_used_bytes",
+            "legendFormat": "{{area}}"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Bytes",
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 28
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s",
+    "schemaVersion": 27,
+    "version": 1
+  }
+}
